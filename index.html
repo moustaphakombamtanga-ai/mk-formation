@@ -1,4 +1,4 @@
-here<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -37,6 +37,9 @@ details{border-bottom:1px solid var(--bd);padding:8px 0}summary{font-weight:600;
 <body>
 <div id="app"></div><div id="toast"></div>
 <script>
+const showErr=m=>{document.getElementById('app').innerHTML='<pre style="padding:20px;white-space:pre-wrap">Erreur : '+m+'</pre>'};
+window.onerror=m=>showErr(m);
+window.addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
 /* 1. À REMPLIR : Supabase, Project Settings, API (adresse du projet et clé publique) */
 const SB_URL='https://lqebkyygnndzdqwuzsei.supabase.co',
 SB_KEY='sb_publishable_oYL4KhKCbqo_W2oeVXmXNw_b8xNxzne';
@@ -49,6 +52,8 @@ const val=i=>($('#'+i)?.value||'').trim();
 const opts=sel=>[1,2,3].map(f=>`<option value="${f}" ${f==sel?'selected':''}>${F[f]}</option>`).join('');
 const link=u=>/^https?:\/\//.test(u||'')?`<a class="btn s" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a>`:'';
 const adm=()=>me&&me.role=='admin';
+if(!window.supabase){showErr('Supabase ne s’est pas chargé (connexion ou bloqueur). Rechargez la page.');throw new Error('supabase manquant')}
+const sb=supabase.createClient(SB_URL,SB_KEY);
 let me=null,v='home';
 function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2600)}
 function err(e){if(e){toast('Erreur : '+e.message);return true}return false}
@@ -97,6 +102,6 @@ async function addR(){const u=val('a3');if(!val('a1')||!/^https?:\/\//.test(u))r
 async function addT(){if(!val('a1'))return toast('Décrivez votre demande');if(err((await sb.from('tickets').insert({user_id:me.id,subject:val('a1')})).error))return;toast('Demande envoyée');go('support')}
 async function rs(id){if(err((await sb.from('tickets').update({status:'resolu'}).eq('id',id)).error))return;toast('Demande résolue');go('support')}
 boot();
-  const showErr=m=>{document.getElementById('app').innerHTML='<pre style="padding:20px;white-space:pre-wrap">Erreur : '+m+'</pre>'};
-window.onerror=m=>showErr(m);
+</script>
+</body>
 </html>
