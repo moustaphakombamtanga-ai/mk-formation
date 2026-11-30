@@ -1,0 +1,107 @@
+here<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mk.s Marketing Agency – Plateforme de formation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#12203f;--mut:#5d6a82;--pri:#1740b8;--pri2:#e4ebff;--bd:#d8dfec;--ok:#14803c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--card:#16213a;--tx:#e9efff;--mut:#9aa9c6;--pri:#7396ff;--pri2:#1e2c52;--bd:#2a3858;--ok:#4ade80;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+h1,h2{font-weight:800;line-height:1.15;margin:0 0 10px}h1{font-size:26px}h2{font-size:18px}
+p{margin:6px 0}.m{color:var(--mut);font-size:13px}
+.wrap{max-width:420px;margin:0 auto;padding:28px 16px}
+main{max-width:640px;margin:0 auto;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:0 auto;padding:12px 14px;border-bottom:1px solid var(--bd)}
+.btn{display:bqq@lock;width:100%;background:var(--pri);color:#fff;border:0;border-radius:8px;padding:11px 14px;font:inherit;font-weight:600;margin:8px 0 0;cursor:pointer;text-align:center;text-decoration:none}
+.btn.s{display:inline-block;width:auto;margin:0;padding:7px 11px;background:var(--pri2);color:var(--pri)}
+.c .btn.s{display:block;width:100%;margin:8px 0 0;padding:11px 14px}
+.pill{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.pill.ok{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+input,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:6px 0}
+.bar{height:8px;background:var(--pri2);border-radius:8px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--pri)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .card{margin:0}
+.k b{display:block;font-size:22px;font-weight:800}.k span{color:var(--mut);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto}
+nav button{flex:1;min-width:62px;background:none;border:0;color:var(--mut);font:inherit;font-size:11px;padding:4px 2px;cursor:pointer}
+nav button span{display:block;font-size:19px}nav button.on{color:var(--pri);font-weight:800}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+details{border-bottom:1px solid var(--bd);padding:8px 0}summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script>
+/* 1. À REMPLIR : Supabase, Project Settings, API (adresse du projet et clé publique) */
+const SB_URL='https://lqebkyygnndzdqwuzsei.supabase.co',
+SB_KEY='sb_publishable_oYL4KhKCbqo_W2oeVXmXNw_b8xNxzne';
+const F=['','Basique','Standard','Professionnel'],P=[0,25000,50000,100000];
+const PAY='Orange Money et Wave : +226 07 17 07 17<br>Moov Money : +226 71 93 66 88';
+const fmt=n=>n.toLocaleString('fr-FR')+' F CFA';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const val=i=>($('#'+i)?.value||'').trim();
+const opts=sel=>[1,2,3].map(f=>`<option value="${f}" ${f==sel?'selected':''}>${F[f]}</option>`).join('');
+const link=u=>/^https?:\/\//.test(u||'')?`<a class="btn s" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a>`:'';
+const adm=()=>me&&me.role=='admin';
+if(!window.supabase){showErr('Supabase ne s’est pas chargé (connexion ou bloqueur). Rechargez la page.');throw new Error('supabase manquant')}
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let me=null,v='home';
+function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2600)}
+function err(e){if(e){toast('Erreur : '+e.message);return true}return false}
+
+/* Connexion et inscription */
+async function boot(){const {data}=await sb.auth.getSession();data.session?load():auth('login')}
+async function load(){const {data:{user}}=await sb.auth.getUser();const r=await sb.from('profiles').select('*').eq('id',user.id).single();if(err(r.error))return auth('login');me=r.data;me.full_name=me.full_name||'Utilisateur';v='home';
+if(me.status=='attente')return wait();if(me.status=='refuse')return refused();shell()}
+function auth(m){const s=m=='signup';$('#app').innerHTML=`<div class="wrap"><div class="card c"><h1>Mk.s Marketing Agency</h1><p class="m">Plateforme de formation</p><h2>${s?'Créer mon compte':'Se connecter'}</h2>${s?`<input id="n" placeholder="Nom complet"><input id="t" placeholder="Téléphone (WhatsApp)" inputmode="tel">`:''}<input id="e" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="p" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="${s?'new-password':'current-password'}">${s?`<select id="f">${opts(1)}</select><select id="md"><option>En ligne</option><option>Présentiel</option></select><div class="card"><b>Numéros de paiement</b><p class="m">${PAY}</p><p class="m">Basique 25 000 F, Standard 50 000 F, Professionnel 100 000 F CFA.</p></div><select id="pm"><option>Orange Money</option><option>Wave</option><option>Moov Money</option></select><input id="pr" placeholder="Référence du paiement (si disponible)">`:''}<button class="btn" onclick="${s?'signup()':'signin()'}">${s?'Créer mon compte':'Se connecter'}</button><button class="btn s" onclick="auth('${s?'login':'signup'}')">${s?'J’ai déjà un compte':'Nouveau client : créer un compte'}</button></div></div>`}
+async function signin(){const r=await sb.auth.signInWithPassword({email:val('e'),password:$('#p').value});if(err(r.error))return;load()}
+async function signup(){if(!val('n')||!val('t')||!val('e')||$('#p').value.length<8){toast('Complétez tous les champs (mot de passe : 8 caractères minimum)');return}
+const r=await sb.auth.signUp({email:val('e'),password:$('#p').value,options:{data:{full_name:val('n'),phone:val('t'),formule:val('f'),mode:val('md'),pay_method:val('pm'),pay_ref:val('pr')}}});
+if(err(r.error))return;if(!r.data.session){toast('Compte créé. Confirmez votre e-mail, puis connectez-vous.');return auth('login')}load()}
+async function out(){await sb.auth.signOut();me=null;auth('login')}
+function wait(){$('#app').innerHTML=`<div class="wrap"><div class="card c"><span class="pill">En attente de paiement</span><h1 style="margin-top:8px">Merci ${esc(me.full_name.split(' ')[0])} !</h1><p>Votre compte <b>${F[me.formule]}</b> (${esc(me.mode)}) sera activé dès que votre paiement de <b>${fmt(P[me.formule])}</b> sera vérifié.</p><div class="card"><b>Comment payer</b><p class="m">${PAY}</p><p class="m">Envoyez la capture du paiement avec votre nom au support WhatsApp.</p></div><button class="btn s" onclick="load()">Actualiser mon statut</button><button class="btn s" onclick="out()">Se déconnecter</button></div></div>`}
+function refused(){$('#app').innerHTML=`<div class="wrap"><div class="card c"><h1>Compte non activé</h1><p>Votre paiement n’a pas pu être validé. Contactez-nous pour régulariser votre inscription.</p><button class="btn s" onclick="out()">Se déconnecter</button></div></div>`}
+
+/* Application */
+function shell(){const nav=adm()?[['home','Tableau','📊'],['users','Apprenants','👥'],['cours','Cours','📚'],['docs','Dossiers','📁'],['support','Support','💬']]:[['home','Accueil','🏠'],['cours','Cours','📚'],['docs','Dossiers','📁'],['support','Support','💬'],['aide','Aide','❓']];
+$('#app').innerHTML=`<header class="top"><div><b>${esc(me.full_name)}</b><div class="m">${adm()?'Administrateur':'Formule '+F[me.formule]}</div></div><button class="btn s" onclick="out()">Déconnexion</button></header><main id="m"><p class="m">Chargement…</p></main><nav>${nav.map(n=>`<button class="${n[0]==v?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')}</nav>`;views[v]()}
+function go(x){v=x;shell()}
+const views={
+async home(){if(adm()){const c=async(t,k,x)=>(await sb.from(t).select('id',{count:'exact',head:true}).eq(k,x)).count||0;const [w,a,o]=await Promise.all([c('profiles','status','attente'),c('profiles','status','actif'),c('tickets','status','ouvert')]);
+$('#m').innerHTML=`<div class="g"><div class="card k"><b>${w}</b><span>Comptes à valider</span></div><div class="card k"><b>${a}</b><span>Comptes actifs</span></div><div class="card k"><b>${o}</b><span>Tickets ouverts</span></div></div>`}
+else{const [s,p]=await Promise.all([sb.from('sequences').select('*').order('position').order('id'),sb.from('progress').select('sequence_id')]);const d=new Set((p.data||[]).map(x=>x.sequence_id)),L=s.data||[],n=L.length?Math.round(L.filter(x=>d.has(x.id)).length/L.length*100):0,nx=L.find(x=>!d.has(x.id));
+$('#m').innerHTML=`<div class="card"><span class="pill">${F[me.formule]}</span><h2 style="margin-top:8px">Bonjour ${esc(me.full_name.split(' ')[0])}</h2><div class="bar"><i style="width:${n}%"></i></div><p class="m">${n} % de votre parcours terminé</p>${nx?`<button class="btn" onclick="go('cours')">Continuer : ${esc(nx.title)}</button>`:L.length?'<p>Parcours terminé. Contactez-nous pour votre attestation.</p>':'<p class="m">Les séquences seront bientôt disponibles.</p>'}</div><div class="card"><h2>Prochaines sessions</h2><p>Présentiel : les 5 et 6 du mois, Ouagadougou (1200 logements).<br>En ligne : tous les jours.</p></div>`}},
+async cours(){const [s,p,r]=await Promise.all([sb.from('sequences').select('*').order('formule').order('position').order('id'),sb.from('progress').select('sequence_id'),sb.from('resources').select('*').eq('kind','video').order('formule')]);const d=new Set((p.data||[]).map(x=>x.sequence_id)),V=r.data||[];
+$('#m').innerHTML=`<h2>Vidéos d’introduction</h2>${V.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'cours')">Supprimer</button>`:''}</div></div>`).join('')||'<div class="card"><p class="m">Vidéo d’introduction bientôt disponible.</p></div>'}<h2>Séquences de cours</h2>${(s.data||[]).map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div>${adm()?`<button class="btn s" onclick="del('sequences',${x.id},'cours')">Supprimer</button>`:`<button class="btn s" onclick="tg(${x.id},${d.has(x.id)})">${d.has(x.id)?'Terminée ✓':'Marquer terminée'}</button>`}</div>`).join('')||'<p class="m">Aucune séquence pour le moment.</p>'}${adm()?`<div class="card"><h2>Ajouter une séquence</h2><input id="a1" placeholder="Titre de la séquence"><select id="a2">${opts(1)}</select><button class="btn" onclick="addS()">Ajouter la séquence</button></div>`:''}`},
+async docs(){const r=await sb.from('resources').select('*').eq('kind','dossier').order('id',{ascending:false});
+$('#m').innerHTML=`<h2>Dossiers et ressources</h2>${(r.data||[]).map(x=>`<div class="card row"><div><b>📄 ${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'docs')">Supprimer</button>`:''}</div></div>`).join('')||'<p class="m">Aucun dossier pour le moment.</p>'}${adm()?`<div class="card"><h2>Ajouter une ressource</h2><input id="a1" placeholder="Titre"><input id="a3" placeholder="Lien en https:// (Google Drive, YouTube…)"><select id="a2">${opts(1)}</select><select id="a4"><option value="dossier">Dossier à télécharger</option><option value="video">Vidéo d’introduction</option></select><button class="btn" onclick="addR()">Ajouter la ressource</button></div>`:''}`},
+async support(){const r=await sb.from('tickets').select('*,profiles(full_name)').order('id',{ascending:false});
+$('#m').innerHTML=`<h2>Support</h2>${(r.data||[]).map(t=>`<div class="card row"><div><b>${esc(t.subject)}</b><div class="m">${esc(t.profiles?.full_name)}</div></div>${adm()&&t.status=='ouvert'?`<button class="btn s" onclick="rs(${t.id})">Marquer résolu</button>`:`<span class="pill ${t.status=='resolu'?'ok':''}">${t.status=='resolu'?'Résolu':'Ouvert'}</span>`}</div>`).join('')||'<p class="m">Aucune demande pour le moment.</p>'}${adm()?'<p class="m">Répondez au client sur WhatsApp, puis marquez la demande comme résolue.</p>':`<div class="card"><h2>Nouvelle demande</h2><input id="a1" placeholder="Décrivez votre demande"><button class="btn" onclick="addT()">Envoyer la demande</button><p class="m">Réponse sous 24 h.</p></div>`}`},
+aide(){const q=[['Comment obtenir mon attestation ?','Terminez toutes les séquences de votre formule et obtenez 70 % à l’évaluation.'],['Comment payer ma formule ?',PAY+'<br>Puis envoyez la capture au support.'],['Quand ont lieu les sessions en présentiel ?','Les 5 et 6 de chaque mois, à Ouagadougou. La formation en ligne est disponible tous les jours.'],['Comment passer à une formule supérieure ?','Contactez le support : vous payez la différence de prix.']];
+$('#m').innerHTML=`<h2>Aide</h2><div class="card">${q.map(x=>`<details><summary>${x[0]}</summary><p class="m">${x[1]}</p></details>`).join('')}</div>`},
+async users(){const r=await sb.from('profiles').select('*').neq('role','admin').order('created_at',{ascending:false});const L=r.data||[],W=L.filter(u=>u.status=='attente'),A=L.filter(u=>u.status=='actif');
+$('#m').innerHTML=`${W.length?`<h2>Comptes à valider</h2>${W.map(u=>`<div class="card"><b>${esc(u.full_name)}</b><div class="m">${F[u.formule]} (${fmt(P[u.formule])}), ${esc(u.mode)}, ${esc(u.pay_method)}<br>Référence : ${esc(u.pay_ref||'non fournie')}<br>Téléphone : ${esc(u.phone)}</div><div class="row" style="margin-top:8px"><button class="btn s" onclick="st('${u.id}','actif')">Valider le paiement</button><button class="btn s" onclick="st('${u.id}','refuse')">Refuser</button></div></div>`).join('')}`:''}<h2>Apprenants</h2>${A.map(u=>`<div class="card row"><div><b>${esc(u.full_name)}</b><div class="m">${esc(u.phone)}</div></div><select style="width:auto" onchange="fo('${u.id}',this.value)">${opts(u.formule)}</select></div>`).join('')||'<p class="m">Aucun apprenant actif.</p>'}`}
+};
+
+/* Actions */
+async function st(id,s){if(err((await sb.from('profiles').update({status:s}).eq('id',id)).error))return;toast('Compte mis à jour');go('users')}
+async function fo(id,f){if(err((await sb.from('profiles').update({formule:+f}).eq('id',id)).error))return;toast('Formule modifiée');go('users')}
+async function tg(id,done){const r=done?await sb.from('progress').delete().eq('user_id',me.id).eq('sequence_id',id):await sb.from('progress').insert({user_id:me.id,sequence_id:id});if(err(r.error))return;go('cours')}
+async function del(t,id,to){if(!confirm('Supprimer cet élément ?'))return;if(err((await sb.from(t).delete().eq('id',id)).error))return;go(to)}
+async function addS(){if(!val('a1'))return toast('Renseignez le titre');if(err((await sb.from('sequences').insert({title:val('a1'),formule:+val('a2')})).error))return;toast('Séquence ajoutée');go('cours')}
+async function addR(){const u=val('a3');if(!val('a1')||!/^https?:\/\//.test(u))return toast('Titre et lien en https:// requis');if(err((await sb.from('resources').insert({title:val('a1'),url:u,formule:+val('a2'),kind:val('a4')})).error))return;toast('Ressource ajoutée');go(val('a4')=='video'?'cours':'docs')}
+async function addT(){if(!val('a1'))return toast('Décrivez votre demande');if(err((await sb.from('tickets').insert({user_id:me.id,subject:val('a1')})).error))return;toast('Demande envoyée');go('support')}
+async function rs(id){if(err((await sb.from('tickets').update({status:'resolu'}).eq('id',id)).error))return;toast('Demande résolue');go('support')}
+boot();
+  const showErr=m=>{document.getElementById('app').innerHTML='<pre style="padding:20px;white-space:pre-wrap">Erreur : '+m+'</pre>'};
+window.onerror=m=>showErr(m);
+window.addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
+</script>
+</body>
+</html>
