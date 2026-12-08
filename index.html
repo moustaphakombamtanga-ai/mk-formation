@@ -23,7 +23,7 @@ main{max-width:640px;margin:0 auto;padding:12px 14px}
 .c .btn.s{display:block;width:100%;margin:8px 0 0;padding:11px 14px}
 .pill{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
 .pill.ok{background:transparent;color:var(--ok);border:1px solid var(--ok)}
-input,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:6px 0}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:6px 0}
 .bar{height:8px;background:var(--pri2);border-radius:8px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--pri)}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .card{margin:0}
 .k b{display:block;font-size:19px;font-weight:800}.k span{color:var(--mut);font-size:13px}
@@ -67,20 +67,23 @@ const adm=()=>me&&me.role=='admin';
 if(!window.supabase){showErr('Supabase ne s’est pas chargé (connexion ou bloqueur). Rechargez la page.');throw new Error('supabase manquant')}
 const sb=supabase.createClient(SB_URL,SB_KEY);
 let me=null,v='home',CERTS=[];
-let QZ=0,QS=[];
+let QZ=0,QS=[],SEQ=0;
 const lv=(L,d,u,B={})=>[1,2,3].filter(f=>f<=u).map(f=>{const a=L.filter(x=>x.formule==f);return {f,t:a.length,k:a.filter(x=>d.has(x.id)).length,b:B[f]||0}});
 const fin=y=>y.t>0&&y.k==y.t,ok=y=>fin(y)&&y.b>=70;
 const bm=(R,id)=>{const B={};R.filter(r=>r.user_id==id).forEach(r=>B[r.formule]=Math.max(B[r.formule]||0,r.score));return B};
 const cb=(n,f)=>{CERTS.push({n,f});return `<button class="btn s" onclick="cert(${CERTS.length-1})">🎓 ${F[f]}</button>`};
-function cert(i){const c=CERTS[i],dt=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});const o=document.createElement('div');o.id='cert';
-o.innerHTML=`<div class="ct"><div class="cb"><div class="c1">Mk.s Marketing Agency</div><h1>Certificat de réussite</h1><p>Décerné à</p><div class="cn">${esc(c.n)}</div><p>pour avoir terminé avec succès la formation en marketing digital, niveau</p><div class="cl">${F[c.f]}</div><p class="cd">Ouagadougou, le ${dt}</p><div class="cs">La Direction</div></div></div><div class="ca"><button class="btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="btn s" onclick="this.closest('#cert').remove()">Fermer</button></div>`;document.body.appendChild(o)}
+/* Certificat automatique : nom complet, niveau, date, numéro unique */
+function cert(i){const c=CERTS[i],dt=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});let h=0;for(const ch of c.n+c.f)h=(h*31+ch.charCodeAt(0))>>>0;const o=document.createElement('div');o.id='cert';
+o.innerHTML=`<div class="ct"><div class="cb"><div class="c1">Mk.s Marketing Agency</div><h1>Certificat de réussite</h1><p>Décerné à</p><div class="cn">${esc(c.n)}</div><p>pour avoir suivi toutes les séquences, réalisé les exercices et réussi l’évaluation finale (70 % minimum) de la formation en marketing digital, niveau</p><div class="cl">${F[c.f]}</div><p class="cd">Ouagadougou, le ${dt}</p><p class="m">N° MKA-${c.f}-${h.toString(36).toUpperCase()}</p><div class="cs">La Direction</div></div></div><div class="ca"><button class="btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="btn s" onclick="this.closest('#cert').remove()">Fermer</button></div>`;document.body.appendChild(o)}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2600)}
 function err(e){if(e){toast('Erreur : '+e.message);return true}return false}
 
 /* Connexion et inscription */
 async function boot(){const {data}=await sb.auth.getSession();data.session?load():auth('login')}
 async function load(){const {data:{user}}=await sb.auth.getUser();const r=await sb.from('profiles').select('*').eq('id',user.id).single();if(err(r.error))return auth('login');me=r.data;me.full_name=me.full_name||'Utilisateur';v='home';
-if(me.status=='attente')return wait();if(me.status=='refuse')return refused();shell()}
+if(me.status=='attente')return wait();if(me.status=='refuse')return refused();shell();if(adm())autoLoad()}
+/* Chargement automatique des cours à la première connexion de l’admin */
+async function autoLoad(){const c=await sb.from('sequences').select('id',{count:'exact',head:true});if(!c.error&&!c.count)loadCours()}
 function auth(m){const s=m=='signup';$('#app').innerHTML=`<div class="wrap"><div class="card c"><h1>Mk.s Marketing Agency</h1><p class="m">Plateforme de formation</p><h2>${s?'Créer mon compte':'Se connecter'}</h2>${s?`<input id="n" placeholder="Nom complet"><input id="t" placeholder="Téléphone (WhatsApp)" inputmode="tel">`:''}<input id="e" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="p" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="${s?'new-password':'current-password'}">${s?`<select id="f">${opts(1)}</select><select id="md"><option>En ligne</option><option>Présentiel</option></select><div class="card"><b>Numéros de paiement</b><p class="m">${PAY}</p><p class="m">Basique 25 000 F, Standard 50 000 F, Professionnel 100 000 F CFA.</p></div><select id="pm"><option>Orange Money</option><option>Wave</option><option>Moov Money</option></select><input id="pr" placeholder="Référence du paiement (si disponible)">`:''}<button class="btn" onclick="${s?'signup()':'signin()'}">${s?'Créer mon compte':'Se connecter'}</button><button class="btn s" onclick="auth('${s?'login':'signup'}')">${s?'J’ai déjà un compte':'Nouveau client : créer un compte'}</button></div></div>`}
 async function signin(){const r=await sb.auth.signInWithPassword({email:val('e'),password:$('#p').value});if(err(r.error))return;load()}
 async function signup(){if(!val('n')||!val('t')||!val('e')||$('#p').value.length<8){toast('Complétez tous les champs (mot de passe : 8 caractères minimum)');return}
@@ -92,7 +95,7 @@ function refused(){$('#app').innerHTML=`<div class="wrap"><div class="card c"><h
 
 /* Application */
 function shell(){const nav=adm()?[['home','Tableau','📊'],['users','Apprenants','👥'],['cours','Cours','📚'],['docs','Dossiers','📁'],['qz','Quiz','📝'],['support','Support','💬']]:[['home','Accueil','🏠'],['cours','Cours','📚'],['docs','Dossiers','📁'],['support','Support','💬'],['aide','Aide','❓']];
-$('#app').innerHTML=`<header class="top"><div><b>${esc(me.full_name)}</b><div class="m">${adm()?'Administrateur':'Formule '+F[me.formule]}</div></div><button class="btn s" onclick="out()">Déconnexion</button></header><main id="m"><p class="m">Chargement…</p></main><nav>${nav.map(n=>`<button class="${n[0]==v?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')}</nav>`;views[v]()}
+$('#app').innerHTML=`<header class="top"><div><b>${esc(me.full_name)}</b><div class="m">${adm()?'Administrateur':'Formule '+F[me.formule]}</div></div><button class="btn s" onclick="out()">Déconnexion</button></header><main id="m"><p class="m">Chargement…</p></main><nav>${nav.map(n=>`<button class="${n[0]==(v=='seq'?'cours':v)?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')}</nav>`;views[v]()}
 function go(x){v=x;shell()}
 const views={
 async home(){if(adm()){const [u,sq,pr,tk,rs]=await Promise.all([sb.from('profiles').select('*').neq('role','admin'),sb.from('sequences').select('*'),sb.from('progress').select('user_id,sequence_id'),sb.from('tickets').select('id',{count:'exact',head:true}).eq('status','ouvert'),sb.from('results').select('user_id,formule,score')]);
@@ -101,18 +104,21 @@ const rows=A.map(x=>{const d=new Set(R.filter(r=>r.user_id==x.id).map(r=>r.seque
 const ce=rows.reduce((a,r)=>a+r.l.filter(ok).length,0),rev=A.reduce((a,x)=>a+P[x.formule],0),att=W.reduce((a,x)=>a+P[x.formule],0);
 $('#m').innerHTML=`<div class="g"><div class="card k"><b>${W.length}</b><span>Comptes à valider</span></div><div class="card k"><b>${A.length}</b><span>Comptes actifs</span></div><div class="card k"><b>${fmt(rev)}</b><span>Montant validé</span></div><div class="card k"><b>${fmt(att)}</b><span>Paiements en attente</span></div><div class="card k"><b>${tk.count||0}</b><span>Tickets ouverts</span></div><div class="card k"><b>${ce}</b><span>Certificats obtenus</span></div></div><h2 style="margin-top:16px">Apprenants par niveau</h2><div class="card">${[1,2,3].map(f=>`<div class="row"><span>${F[f]}</span><b>${A.filter(x=>x.formule==f).length}</b></div>`).join('')}</div><h2>Suivi des apprenants</h2>${rows.map(r=>`<div class="card"><div class="row"><b>${esc(r.x.full_name)}</b><span class="pill">${F[r.x.formule]}</span></div><div class="bar"><i style="width:${r.n}%"></i></div><p class="m">${r.K}/${r.T} séquences, ${r.n} %, ${fmt(P[r.x.formule])}</p><p class="m">${r.l.map(y=>F[y.f]+' : '+(y.b?y.b+' %':'non évalué')).join(' | ')}</p>${r.l.filter(ok).map(y=>cb(r.x.full_name,y.f)).join(' ')}</div>`).join('')||'<p class="m">Aucun apprenant actif.</p>'}`}
 else{const [s,p,rs]=await Promise.all([sb.from('sequences').select('*').order('position').order('id'),sb.from('progress').select('sequence_id').eq('user_id',me.id),sb.from('results').select('user_id,formule,score').eq('user_id',me.id)]);const d=new Set((p.data||[]).map(x=>x.sequence_id)),L=(s.data||[]).filter(x=>x.formule<=me.formule),l=lv(L,d,me.formule,bm(rs.data||[],me.id)),n=L.length?Math.round(L.filter(x=>d.has(x.id)).length/L.length*100):0,nx=L.find(x=>!d.has(x.id));CERTS=[];
-$('#m').innerHTML=`<div class="card"><span class="pill">${F[me.formule]}</span><h2 style="margin-top:8px">Bonjour ${esc(me.full_name.split(' ')[0])}</h2><div class="bar"><i style="width:${n}%"></i></div><p class="m">${n} % de votre parcours terminé</p>${nx?`<button class="btn" onclick="go('cours')">Continuer : ${esc(nx.title)}</button>`:L.length?'<p>Parcours terminé. Bravo !</p>':'<p class="m">Les séquences seront bientôt disponibles.</p>'}</div><div class="card"><h2>Mon suivi</h2>${l.map(y=>`<div class="card"><div class="row"><b>${F[y.f]}</b><span class="m">${y.k}/${y.t} séquences${y.b?', note '+y.b+' %':''}</span></div>${ok(y)?'<div style="margin-top:8px">'+cb(me.full_name,y.f)+'</div>':fin(y)?`<button class="btn s" style="margin-top:8px" onclick="startQuiz(${y.f})">📝 ${y.b?'Repasser':'Passer'} l’évaluation (70 % requis)</button>`:'<p class="m">Terminez toutes les séquences pour débloquer l’évaluation.</p>'}</div>`).join('')}</div><div class="card"><h2>Prochaines sessions</h2><p>Présentiel : les 5 et 6 du mois, Ouagadougou (1200 logements).<br>En ligne : tous les jours.</p></div>`}},
+$('#m').innerHTML=`<div class="card"><span class="pill">${F[me.formule]}</span><h2 style="margin-top:8px">Bonjour ${esc(me.full_name.split(' ')[0])}</h2><div class="bar"><i style="width:${n}%"></i></div><p class="m">${n} % de votre parcours terminé</p>${nx?`<button class="btn" onclick="go('cours')">Continuer : ${esc(nx.title)}</button>`:L.length?(l.every(ok)?'<p>Parcours terminé. Bravo !</p>':'<p>Séquences terminées. Passez les évaluations (70 % requis) pour obtenir vos certificats.</p>'):'<p class="m">Les séquences seront bientôt disponibles.</p>'}</div><div class="card"><h2>Mon suivi</h2>${l.map(y=>`<div class="card"><div class="row"><b>${F[y.f]}</b><span class="m">${y.k}/${y.t} séquences${y.b?', note '+y.b+' %':''}</span></div>${ok(y)?'<div style="margin-top:8px">'+cb(me.full_name,y.f)+'</div>':fin(y)?`<button class="btn s" style="margin-top:8px" onclick="startQuiz(${y.f})">📝 ${y.b?'Repasser':'Passer'} l’évaluation (70 % requis)</button>`:'<p class="m">Terminez toutes les séquences pour débloquer l’évaluation.</p>'}</div>`).join('')}</div><div class="card"><h2>Prochaines sessions</h2><p>Présentiel : les 5 et 6 du mois, Ouagadougou (1200 logements).<br>En ligne : tous les jours.</p></div>`}},
 async cours(){const [s,p,r]=await Promise.all([sb.from('sequences').select('*').order('formule').order('position').order('id'),sb.from('progress').select('sequence_id').eq('user_id',me.id),sb.from('resources').select('*').eq('kind','video').order('formule')]);const d=new Set((p.data||[]).map(x=>x.sequence_id)),V=r.data||[];
-$('#m').innerHTML=`<h2>Vidéos d’introduction</h2>${V.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'cours')">Supprimer</button>`:''}</div></div>`).join('')||'<div class="card"><p class="m">Vidéo d’introduction bientôt disponible.</p></div>'}<h2>Séquences de cours</h2>${(s.data||[]).filter(x=>adm()||x.formule<=me.formule).map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div>${adm()?`<button class="btn s" onclick="del('sequences',${x.id},'cours')">Supprimer</button>`:`<button class="btn s" onclick="tg(${x.id},${d.has(x.id)})">${d.has(x.id)?'Terminée ✓':'Marquer terminée'}</button>`}</div>`).join('')||'<p class="m">Aucune séquence pour le moment.</p>'}${adm()?`<div class="card"><h2>Ajouter une séquence</h2><input id="a1" placeholder="Titre de la séquence"><select id="a2">${opts(1)}</select><button class="btn" onclick="addS()">Ajouter la séquence</button></div>`:''}`},
+$('#m').innerHTML=`${adm()?`<button class="btn" onclick="loadCours()">📥 Charger les cours prêts à l’emploi</button>`:''}<h2>Vidéos d’introduction</h2>${V.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'cours')">Supprimer</button>`:''}</div></div>`).join('')||'<div class="card"><p class="m">Vidéo d’introduction bientôt disponible.</p></div>'}<h2>Séquences de cours</h2>${[1,2,3].filter(f=>adm()||f<=me.formule).map(f=>{const a=(s.data||[]).filter(x=>x.formule==f);return `<h2 style="margin-top:14px">Niveau ${F[f]}</h2>`+(a.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${d.has(x.id)?'Terminée ✓':'À faire'}</div></div><div>${adm()?`<button class="btn s" onclick="del('sequences',${x.id},'cours')">Supprimer</button> `:''}<button class="btn s" onclick="openSeq(${x.id})">Ouvrir</button></div></div>`).join('')||'<p class="m">Aucune séquence pour ce niveau.</p>')}).join('')}${adm()?`<div class="card"><h2>Ajouter une séquence</h2><select id="a2">${opts(1)}</select><input id="a1" placeholder="Titre de la séquence"><input id="a3" placeholder="Lien vidéo ou document (https://...)"><textarea id="a6" rows="6" placeholder="Contenu du cours (texte)"></textarea><button class="btn" onclick="addS()">Ajouter la séquence</button></div>`:''}`},
 async docs(){const r=await sb.from('resources').select('*').eq('kind','dossier').order('id',{ascending:false});
 $('#m').innerHTML=`<h2>Dossiers et ressources</h2>${(r.data||[]).map(x=>`<div class="card row"><div><b>📄 ${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'docs')">Supprimer</button>`:''}</div></div>`).join('')||'<p class="m">Aucun dossier pour le moment.</p>'}${adm()?`<div class="card"><h2>Ajouter une ressource</h2><input id="a1" placeholder="Titre"><input id="a3" placeholder="Lien en https:// (Google Drive, YouTube…)"><select id="a2">${opts(1)}</select><select id="a4"><option value="dossier">Dossier à télécharger</option><option value="video">Vidéo d’introduction</option></select><button class="btn" onclick="addR()">Ajouter la ressource</button></div>`:''}`},
 async support(){const r=await sb.from('tickets').select('*,profiles(full_name)').order('id',{ascending:false});
 $('#m').innerHTML=`<h2>Support</h2>${(r.data||[]).map(t=>`<div class="card row"><div><b>${esc(t.subject)}</b><div class="m">${esc(t.profiles?.full_name)}</div></div>${adm()&&t.status=='ouvert'?`<button class="btn s" onclick="rs(${t.id})">Marquer résolu</button>`:`<span class="pill ${t.status=='resolu'?'ok':''}">${t.status=='resolu'?'Résolu':'Ouvert'}</span>`}</div>`).join('')||'<p class="m">Aucune demande pour le moment.</p>'}${adm()?'<p class="m">Répondez au client sur WhatsApp, puis marquez la demande comme résolue.</p>':`<div class="card"><h2>Nouvelle demande</h2><input id="a1" placeholder="Décrivez votre demande"><button class="btn" onclick="addT()">Envoyer la demande</button><p class="m">Réponse sous 24 h.</p></div>`}`},
+/* Séquence : réponse obligatoire à l’exercice, validée par le serveur */
+async seq(){const [r,a]=await Promise.all([sb.from('sequences').select('*').eq('id',SEQ).single(),sb.from('exercise_answers').select('answer,user_id,profiles(full_name)').eq('sequence_id',SEQ)]);if(err(r.error))return go('cours');const x=r.data,L=a.data||[],mine=L.find(z=>z.user_id==me.id);
+$('#m').innerHTML=`<button class="btn s" onclick="go('cours')">← Retour aux cours</button><div class="card" style="margin-top:10px"><span class="pill">${F[x.formule]}</span><h2 style="margin-top:8px">${esc(x.title)}</h2>${x.content?`<p style="white-space:pre-wrap">${esc(x.content)}</p>`:''}${/^https?:\/\//.test(x.url||'')?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">▶ Ouvrir la vidéo ou le document</a>`:''}</div>`+(adm()?`<div class="card"><h2>Réponses (${L.length})</h2>${L.map(z=>`<p><b>${esc(z.profiles?.full_name)}</b><br>${esc(z.answer)}</p>`).join('')||'<p class="m">Aucune réponse.</p>'}</div>`:`<div class="card"><h2>Votre réponse à l’exercice</h2>${mine?`<p style="white-space:pre-wrap">${esc(mine.answer)}</p><span class="pill ok">Terminée ✓</span>`:`<textarea id="ans" rows="6" placeholder="Rédigez votre réponse (40 caractères minimum)"></textarea><button class="btn" onclick="sendExo(${x.id})">Envoyer ma réponse</button>`}</div>`)},
 async quiz(){const r=await sb.rpc('get_quiz',{f:QZ});if(err(r.error))return go('home');QS=r.data||[];
 $('#m').innerHTML=`<h2>Évaluation ${F[QZ]}</h2><p class="m">Note de passage : 70 %. Une seule réponse par question.</p>${QS.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q.q)}</b>${q.opts.map((o,j)=>`<label style="display:block;margin:10px 0"><input type="radio" name="q${q.id}" value="${j}" style="width:auto;margin:0 8px 0 0">${esc(o)}</label>`).join('')}</div>`).join('')||'<p class="m">Aucune question pour ce niveau pour le moment.</p>'}${QS.length?'<button class="btn" onclick="sendQuiz()">Valider mes réponses</button>':''}`},
 async qz(){const r=await sb.from('questions').select('*').order('formule').order('id');
 $('#m').innerHTML=`<h2>Questions des évaluations</h2>${(r.data||[]).map(x=>`<div class="card"><div class="row"><b>${esc(x.q)}</b><span class="pill">${F[x.formule]}</span></div><p class="m">${x.opts.map((o,j)=>(j==x.correct?'✓ ':'')+esc(o)).join(' | ')}</p><button class="btn s" onclick="del('questions',${x.id},'qz')">Supprimer</button></div>`).join('')||'<p class="m">Aucune question pour le moment.</p>'}<div class="card"><h2>Ajouter une question</h2><select id="a2">${opts(1)}</select><input id="a1" placeholder="Question"><input id="o0" placeholder="Réponse A"><input id="o1" placeholder="Réponse B"><input id="o2" placeholder="Réponse C"><input id="o3" placeholder="Réponse D"><select id="a5"><option value="0">Bonne réponse : A</option><option value="1">Bonne réponse : B</option><option value="2">Bonne réponse : C</option><option value="3">Bonne réponse : D</option></select><button class="btn" onclick="addQ()">Ajouter la question</button></div>`},
-aide(){const q=[['Comment obtenir mon attestation ?','Terminez toutes les séquences d’un niveau, puis réussissez l’évaluation (70 % minimum) : le certificat apparaît sur votre accueil.'],['Comment payer ma formule ?',PAY+'<br>Puis envoyez la capture au support.'],['Quand ont lieu les sessions en présentiel ?','Les 5 et 6 de chaque mois, à Ouagadougou. La formation en ligne est disponible tous les jours.'],['Comment passer à une formule supérieure ?','Contactez le support : vous payez la différence de prix.']];
+aide(){const q=[['Comment obtenir mon attestation ?','Terminez toutes les séquences d’un niveau (avec une réponse à chaque exercice), puis réussissez l’évaluation (70 % minimum) : le certificat apparaît sur votre accueil.'],['Comment payer ma formule ?',PAY+'<br>Puis envoyez la capture au support.'],['Quand ont lieu les sessions en présentiel ?','Les 5 et 6 de chaque mois, à Ouagadougou. La formation en ligne est disponible tous les jours.'],['Comment passer à une formule supérieure ?','Contactez le support : vous payez la différence de prix.']];
 $('#m').innerHTML=`<h2>Aide</h2><div class="card">${q.map(x=>`<details><summary>${x[0]}</summary><p class="m">${x[1]}</p></details>`).join('')}</div>`},
 async users(){const r=await sb.from('profiles').select('*').neq('role','admin').order('created_at',{ascending:false});const L=r.data||[],W=L.filter(u=>u.status=='attente'),A=L.filter(u=>u.status=='actif');
 $('#m').innerHTML=`${W.length?`<h2>Comptes à valider</h2>${W.map(u=>`<div class="card"><b>${esc(u.full_name)}</b><div class="m">${F[u.formule]} (${fmt(P[u.formule])}), ${esc(u.mode)}, ${esc(u.pay_method)}<br>Référence : ${esc(u.pay_ref||'non fournie')}<br>Téléphone : ${esc(u.phone)}</div><div class="row" style="margin-top:8px"><button class="btn s" onclick="st('${u.id}','actif')">Valider le paiement</button><button class="btn s" onclick="st('${u.id}','refuse')">Refuser</button></div></div>`).join('')}`:''}<h2>Apprenants</h2>${A.map(u=>`<div class="card row"><div><b>${esc(u.full_name)}</b><div class="m">${esc(u.phone)}</div></div><select style="width:auto" onchange="fo('${u.id}',this.value)">${opts(u.formule)}</select></div>`).join('')||'<p class="m">Aucun apprenant actif.</p>'}`}
@@ -121,9 +127,227 @@ $('#m').innerHTML=`${W.length?`<h2>Comptes à valider</h2>${W.map(u=>`<div class
 /* Actions */
 async function st(id,s){if(err((await sb.from('profiles').update({status:s}).eq('id',id)).error))return;toast('Compte mis à jour');go('users')}
 async function fo(id,f){if(err((await sb.from('profiles').update({formule:+f}).eq('id',id)).error))return;toast('Formule modifiée');go('users')}
-async function tg(id,done){const r=done?await sb.from('progress').delete().eq('user_id',me.id).eq('sequence_id',id):await sb.from('progress').insert({user_id:me.id,sequence_id:id});if(err(r.error))return;go('cours')}
+function tg(){toast('Envoyez votre réponse à l’exercice pour valider')}
+async function sendExo(id){const t=val('ans');if(t.length<40)return toast('Réponse trop courte : 40 caractères minimum');const r=await sb.rpc('submit_exercise',{sid:id,ans:t});if(err(r.error))return;toast('Exercice validé ✓');go('seq')}
 async function del(t,id,to){if(!confirm('Supprimer cet élément ?'))return;if(err((await sb.from(t).delete().eq('id',id)).error))return;go(to)}
-async function addS(){if(!val('a1'))return toast('Renseignez le titre');if(err((await sb.from('sequences').insert({title:val('a1'),formule:+val('a2')})).error))return;toast('Séquence ajoutée');go('cours')}
+const COURS=[
+[1,'1. Comprendre le marketing digital',`OBJECTIF
+Comprendre comment Facebook et Instagram permettent de trouver des clients.
+
+LE COURS
+Le marketing digital, c'est utiliser internet et les réseaux sociaux pour faire connaître son activité, attirer des clients et vendre. Au Burkina Faso, la majorité de vos clients passent du temps sur Facebook, WhatsApp et Instagram : c'est là qu'il faut être visible.
+Les 4 étapes : 1) se faire voir, 2) donner confiance, 3) recevoir des messages ou appels, 4) vendre et fidéliser.
+
+EXEMPLE
+Une boutique de vêtements à Ouagadougou publie chaque jour des photos de ses articles avec le prix. Les clients écrivent sur WhatsApp et passent commande. Elle n'a pas besoin d'un grand magasin pour vendre.
+
+EXERCICE
+Écrivez en 3 lignes : quel est votre produit ou service, qui est votre client idéal, et sur quel réseau il passe le plus de temps.`],
+[1,'2. Créer et optimiser sa page Facebook',`OBJECTIF
+Avoir une page Facebook professionnelle qui inspire confiance.
+
+LE COURS
+1) Créez une Page (pas un profil personnel) : menu, Créer, Page.
+2) Choisissez un nom clair : le nom de l'entreprise, sans fantaisie.
+3) Ajoutez une photo de profil nette (logo) et une photo de couverture avec votre offre.
+4) Renseignez : téléphone, WhatsApp, adresse, horaires, description courte.
+5) Ajoutez un bouton d'action : Envoyer un message ou Appeler.
+
+EXEMPLE
+Page d'un restaurant : logo en profil, photo du plat du jour en couverture, horaires, numéro WhatsApp et bouton Commander par message.
+
+EXERCICE
+Créez votre page ou améliorez la vôtre en complétant les 5 points ci-dessus. Décrivez ce que vous avez fait ou modifié.`],
+[1,'3. Créer un compte Instagram professionnel',`OBJECTIF
+Ouvrir un compte Instagram professionnel prêt à recevoir des clients.
+
+LE COURS
+1) Créez le compte, puis passez en compte professionnel (Paramètres, Compte, Passer à un compte professionnel).
+2) Nom d'utilisateur simple, proche du nom de la page Facebook.
+3) Biographie en 3 lignes : ce que vous vendez, où, comment commander.
+4) Ajoutez le lien WhatsApp et la catégorie de votre activité.
+5) Liez Instagram et Facebook pour publier aux deux endroits.
+
+EXEMPLE
+Bio : Vêtements femmes, Ouagadougou. Livraison rapide. Commandes par WhatsApp : +226 XX XX XX XX.
+
+EXERCICE
+Rédigez votre biographie Instagram de 3 lignes et recopiez-la dans votre réponse.`],
+[1,'4. Réussir ses premières publications',`OBJECTIF
+Publier des contenus clairs qui donnent envie de contacter.
+
+LE COURS
+Une bonne publication = une belle image + un court texte + un appel à l'action.
+- Photos nettes, bonne lumière, fond simple.
+- Texte court : le produit, le prix, comment commander.
+- Appel à l'action : Écrivez-nous sur WhatsApp, Appelez maintenant, Commentez OUI.
+Publiez 3 fois par semaine au minimum et régulièrement.
+
+EXEMPLE
+Photo d'un sac, texte : Sac en cuir, 15 000 F CFA. Livraison à Ouaga. Commandez au +226 XX XX XX XX.
+
+EXERCICE
+Préparez 3 publications (produit, prix, appel à l'action) et recopiez les textes dans votre réponse.`],
+[1,'5. Répondre aux clients et utiliser WhatsApp Business',`OBJECTIF
+Transformer les messages en ventes.
+
+LE COURS
+- Répondez vite (idéalement en moins d'une heure) et poliment.
+- Installez WhatsApp Business : profil, catalogue, message d'accueil, réponses rapides.
+- Donnez toujours : prix, délais, mode de paiement (Orange Money, Wave, Moov Money), lieu ou livraison.
+- Relancez un client qui hésite après 24 heures.
+
+EXEMPLE
+Message d'accueil : Bonjour, merci de nous écrire. Dites-nous ce que vous cherchez, nous répondons en moins d'une heure.
+
+EXERCICE
+Rédigez 3 réponses rapides : salutation, prix et paiement, remerciement après achat.`],
+
+[2,'1. Définir sa cible et son offre',`OBJECTIF
+Savoir à qui vous vendez et pourquoi vous plutôt qu'un autre.
+
+LE COURS
+Ne parlez pas à tout le monde. Décrivez votre client idéal : âge, quartier, besoins, budget, réseau préféré.
+Votre offre = ce que vous vendez + le bénéfice pour le client + ce qui vous rend différent (prix, rapidité, qualité, service).
+Phrase type : J'aide [client] à [résultat] grâce à [ma solution].
+
+EXEMPLE
+Livraison : J'aide les commerçants de Ouagadougou à livrer leurs clients le jour même, grâce à des motards fiables.
+
+EXERCICE
+Écrivez votre phrase offre et le portrait de votre client idéal en 5 lignes.`],
+[2,'2. Construire un calendrier de contenu',`OBJECTIF
+Planifier un mois de publications sans stress.
+
+LE COURS
+Répartissez vos contenus en 4 types :
+- Produit (photos, prix) ; - Preuve (avis clients, avant/après) ; - Éducation (conseils) ; - Vie de l'entreprise (coulisses).
+Règle simple : 3 à 4 publications par semaine, mêmes jours, mêmes horaires (matin ou soir).
+Faites un tableau : date, type, idée, visuel, texte, état (prêt/publié).
+
+EXEMPLE
+Lundi : produit. Mercredi : conseil. Vendredi : avis client. Dimanche : coulisses.
+
+EXERCICE
+Remplissez un calendrier de 2 semaines (au moins 6 publications) avec les 4 types de contenu et recopiez-le dans votre réponse.`],
+[2,'3. Créer des visuels avec Canva sur téléphone',`OBJECTIF
+Fabriquer des visuels propres et cohérents.
+
+LE COURS
+1) Installez Canva et créez un compte gratuit.
+2) Choisissez le format Publication (1080x1080) ou Story (1080x1920).
+3) Gardez 2 couleurs et 1 police pour toute votre marque.
+4) Mettez votre logo, un titre court et le prix.
+5) Exportez en haute qualité et gardez vos modèles pour gagner du temps.
+
+EXEMPLE
+Modèle promo : fond de la couleur de la marque, photo produit, prix en grand, numéro WhatsApp en bas.
+
+EXERCICE
+Créez 3 visuels avec le même modèle (3 produits différents) et décrivez les couleurs, la police et les textes choisis.`],
+[2,'4. Vidéos courtes et Reels',`OBJECTIF
+Utiliser la vidéo pour toucher plus de monde.
+
+LE COURS
+Les vidéos de 15 à 30 secondes sont très regardées. Structure : 1) une accroche dans les 3 premières secondes, 2) la démonstration, 3) l'appel à l'action.
+Filmez en vertical, avec une bonne lumière, un son clair, et ajoutez des sous-titres.
+Idées : présenter un produit, montrer une livraison, répondre à une question client.
+
+EXEMPLE
+Reel de 20 secondes : Voici comment nous livrons en moins de 2 heures, puis le numéro pour commander.
+
+EXERCICE
+Filmez et publiez un Reel de 20 secondes, puis écrivez le script (accroche, démonstration, appel à l'action).`],
+[2,'5. Mesurer ses résultats',`OBJECTIF
+Savoir ce qui marche pour faire plus de ce qui rapporte.
+
+LE COURS
+Dans les statistiques de la page et d'Instagram, regardez : portée (personnes touchées), interactions (j'aime, commentaires, partages), messages reçus, clics.
+Chaque semaine : repérez les 3 meilleures publications et reproduisez leur style. Notez aussi le nombre de ventes venues des réseaux.
+
+EXEMPLE
+Si les vidéos produisent 3 fois plus de messages que les photos, publiez plus de vidéos.
+
+EXERCICE
+Notez cette semaine : la portée, les messages reçus, la meilleure publication et pourquoi elle a marché.`],
+
+[3,'1. Découvrir Meta Ads',`OBJECTIF
+Comprendre la publicité Facebook et Instagram et préparer son compte.
+
+LE COURS
+Meta Ads permet de payer pour montrer vos publications à des personnes précises. Il faut : une Page Facebook, un compte publicitaire dans le Gestionnaire de publicités, et un moyen de paiement valide.
+Structure : Campagne (l'objectif), Ensemble de publicités (la cible, le budget, la durée), Publicité (le visuel et le texte).
+
+EXEMPLE
+Campagne Messages : cible les femmes de 20 à 40 ans à Ouagadougou pour qu'elles écrivent sur WhatsApp.
+
+EXERCICE
+Ouvrez le Gestionnaire de publicités, vérifiez votre moyen de paiement et expliquez avec vos mots les 3 niveaux (campagne, ensemble, publicité).`],
+[3,'2. Objectifs de campagne et ciblage',`OBJECTIF
+Choisir le bon objectif et la bonne cible.
+
+LE COURS
+Objectifs courants : Messages (WhatsApp ou Messenger), Trafic (visites), Interactions (j'aime, partages), Notoriété (se faire connaître). Pour vendre localement, choisissez souvent Messages.
+Ciblage : lieu (ville, rayon autour de votre magasin), âge, sexe, centres d'intérêt. Une cible entre 50 000 et 200 000 personnes est un bon départ.
+
+EXEMPLE
+Restaurant : rayon de 10 km autour de Ouagadougou, 18-45 ans, intérêt cuisine et restaurants.
+
+EXERCICE
+Définissez l'objectif, le lieu, l'âge et 3 centres d'intérêt pour votre première campagne.`],
+[3,'3. Budget et durée',`OBJECTIF
+Fixer un budget réaliste et le répartir intelligemment.
+
+LE COURS
+Commencez petit : un budget quotidien de 1 000 à 2 000 F CFA pendant 5 à 7 jours permet déjà de tester. Gardez la même campagne au moins 3 jours avant de juger.
+Calcul utile : coût par message = dépenses divisé par le nombre de messages. Si vous gagnez plus par vente que ce coût, la publicité est rentable.
+
+EXEMPLE
+Budget 1 500 F par jour pendant 7 jours = 10 500 F. Résultat : 21 messages, soit 500 F par message.
+
+EXERCICE
+Calculez le budget total de votre première campagne et le coût par message que vous pouvez accepter.`],
+[3,'4. Créer une publicité qui convertit',`OBJECTIF
+Écrire une publicité claire qui pousse à l'action.
+
+LE COURS
+Une publicité efficace contient : 1) un visuel net avec le produit, 2) un titre qui parle du bénéfice, 3) un texte court avec le prix ou l'offre, 4) un appel à l'action clair (Écrivez-nous).
+Testez 2 versions (deux visuels ou deux textes) et gardez la meilleure.
+
+EXEMPLE
+Titre : Livraison le jour même à Ouaga. Texte : Commandez avant 15h, livré aujourd'hui. Écrivez-nous sur WhatsApp.
+
+EXERCICE
+Créez 2 versions d'une publicité pour votre produit et expliquez laquelle vous pensez la meilleure.`],
+[3,'5. Suivre et optimiser sa campagne',`OBJECTIF
+Améliorer les résultats en gardant ce qui marche.
+
+LE COURS
+Chaque jour, regardez : portée, clics, messages, coût par message, fréquence. Si une publicité coûte trop cher après 3 jours, coupez-la et gardez la meilleure.
+Si les résultats sont bons, augmentez le budget de 20 % tous les 2 à 3 jours. Ne changez pas tout en même temps.
+
+EXEMPLE
+Publicité A : 400 F par message ; publicité B : 900 F par message. On coupe B et on augmente A.
+
+EXERCICE
+Après 3 jours de campagne, notez : dépenses, messages, coût par message, décision.`],
+[3,'6. Projet final : une campagne complète',`OBJECTIF
+Lancer une campagne de A à Z.
+
+LE COURS
+Votre projet : choisir un produit, définir la cible, créer 2 visuels, rédiger les textes, régler le budget, lancer pendant 7 jours, puis analyser.
+Rendez : le résumé de la campagne, les 2 publicités, les résultats chiffrés et 3 leçons apprises.
+
+EXEMPLE
+Campagne Messages pour une boutique, 1 500 F par jour, 7 jours, 2 visuels testés.
+
+EXERCICE
+Réalisez le projet et décrivez dans votre réponse : produit, cible, budget, résultats et 3 leçons apprises.`]
+];
+async function loadCours(){const r=await sb.from('sequences').select('title,formule');if(err(r.error))return;const ex=new Set((r.data||[]).map(x=>x.formule+'|'+x.title));const add=COURS.map((c,i)=>({formule:c[0],title:c[1],content:c[2],position:i+1})).filter(x=>!ex.has(x.formule+'|'+x.title));
+if(!add.length)return toast('Les cours sont déjà chargés');if(err((await sb.from('sequences').insert(add)).error))return;toast(add.length+' séquences ajoutées');go('cours')}
+function openSeq(i){SEQ=i;go('seq')}
+async function addS(){const u=val('a3');if(!val('a1'))return toast('Renseignez le titre');if(u&&!/^https?:\/\//.test(u))return toast('Le lien doit commencer par https://');if(err((await sb.from('sequences').insert({title:val('a1'),formule:+val('a2'),url:u||null,content:val('a6')||null})).error))return;toast('Séquence ajoutée');go('cours')}
 async function addR(){const u=val('a3');if(!val('a1')||!/^https?:\/\//.test(u))return toast('Titre et lien en https:// requis');if(err((await sb.from('resources').insert({title:val('a1'),url:u,formule:+val('a2'),kind:val('a4')})).error))return;toast('Ressource ajoutée');go(val('a4')=='video'?'cours':'docs')}
 async function addT(){if(!val('a1'))return toast('Décrivez votre demande');if(err((await sb.from('tickets').insert({user_id:me.id,subject:val('a1')})).error))return;toast('Demande envoyée');go('support')}
 function startQuiz(f){QZ=f;go('quiz')}
