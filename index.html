@@ -175,3 +175,177 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:.9rem;color:inherit;
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mk.s Marketing Agency – Plateforme de formation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#12203f;--mut:#5d6a82;--pri:#1740b8;--pri2:#e4ebff;--bd:#d8dfec;--ok:#14803c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--card:#16213a;--tx:#e9efff;--mut:#9aa9c6;--pri:#7396ff;--pri2:#1e2c52;--bd:#2a3858;--ok:#4ade80;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+h1,h2{font-weight:800;line-height:1.15;margin:0 0 10px}h1{font-size:26px}h2{font-size:18px}
+p{margin:6px 0}.m{color:var(--mut);font-size:13px}
+.wrap{max-width:420px;margin:0 auto;padding:28px 16px}
+main{max-width:640px;margin:0 auto;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:0 auto;padding:12px 14px;border-bottom:1px solid var(--bd)}
+.btn{display:block;width:100%;background:var(--pri);color:#fff;border:0;border-radius:8px;padding:11px 14px;font:inherit;font-weight:600;margin:8px 0 0;cursor:pointer;text-align:center;text-decoration:none}
+.btn.s{display:inline-block;width:auto;margin:0;padding:7px 11px;background:var(--pri2);color:var(--pri)}
+.c .btn.s{display:block;width:100%;margin:8px 0 0;padding:11px 14px}
+.pill{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.pill.ok{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:6px 0}
+.bar{height:8px;background:var(--pri2);border-radius:8px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--pri)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .card{margin:0}
+.k b{display:block;font-size:19px;font-weight:800}.k span{color:var(--mut);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto}
+nav button{flex:1;min-width:62px;background:none;border:0;color:var(--mut);font:inherit;font-size:11px;padding:4px 2px;cursor:pointer}
+nav button span{display:block;font-size:19px}nav button.on{color:var(--pri);font-weight:800}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+details{border-bottom:1px solid var(--bd);padding:8px 0}summary{font-weight:600;cursor:pointer}
+#cert{position:fixed;inset:0;z-index:50;background:#e9ecf3;overflow:auto;padding:16px;color:#12203f}
+#cert .ct{max-width:640px;margin:0 auto;background:#fff;border:3px solid #1740b8;padding:8px}
+#cert .cb{border:1px solid #1740b8;padding:28px 18px;text-align:center}
+#cert h1{font-size:28px;margin:10px 0 18px;color:#1740b8}
+#cert .c1{font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+#cert .cn{font-size:26px;font-weight:800;margin:8px 0 14px;border-bottom:1px solid #d8dfec;display:inline-block;padding:0 12px 4px}
+#cert .cl{font-size:22px;font-weight:800;color:#1740b8;margin:6px 0 18px}
+#cert .cd{margin-top:20px;font-size:13px}
+#cert .qr{margin-top:18px}#cert .qr svg{width:110px;height:110px}#cert .vu{font-size:11px;word-break:break-all}
+#cert .cs{margin-top:30px;font-size:13px;border-top:1px solid #12203f;display:inline-block;padding:4px 30px 0}
+#cert .ca{max-width:640px;margin:12px auto 0}
+#cert .ca .btn.s{display:block;width:100%;margin-top:8px}
+@media print{body>*:not(#cert){display:none!important}#cert{position:static;background:#fff;padding:0}#cert .ca{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script>
+const showErr=m=>{document.getElementById('app').innerHTML='<pre style="padding:20px;white-space:pre-wrap"></pre>';document.querySelector('#app pre').textContent='Erreur : '+m};
+window.onerror=m=>showErr(m);
+window.addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
+/* 1. À REMPLIR : Supabase, Project Settings, API (adresse du projet et clé publique) */
+const SB_URL='https://lqebkyygnndzdqwuzsei.supabase.co',
+SB_KEY='sb_publishable_oYL4KhKCbqo_W2oeVXmXNw_b8xNxzne';
+const F=['','Basique','Standard','Professionnel'],P=[0,25000,50000,100000];
+const PAY='Orange Money et Wave : +226 07 17 07 17<br>Moov Money : +226 71 93 66 88';
+const fmt=n=>n.toLocaleString('fr-FR')+' F CFA';
+/* Guides PDF : un par formule, dans le dossier pdf/ à côté de index.html */
+const PDFS=[[1,'Guide pratique Basique','Fiches, modèles et checklists des 5 séquences','guide-basique.pdf'],[2,'Guide pratique Standard','Cible, calendrier, Canva, Reels et statistiques','guide-standard.pdf'],[3,'Guide pratique Professionnel','Meta Ads : ciblage, budget, publicités, suivi, projet final','guide-professionnel.pdf']];
+const pdfBtn=p=>`<button class="btn s" onclick="openPdf('${p[3]}')">Télécharger</button>`;
+const pdfCard=p=>`<div class="card row"><div><b>📘 ${esc(p[1])}</b><div class="m">${esc(p[2])} · PDF</div></div><div>${pdfBtn(p)}</div></div>`;
+const pdfs=()=>`<h2>Guides PDF</h2>`+PDFS.map(p=>adm()||p[0]<=me.formule?pdfCard(p):`<div class="card row"><div><b>📘 ${esc(p[1])}</b><div class="m">Disponible avec la formule ${F[p[0]]}</div></div><span class="pill">🔒 ${F[p[0]]}</span></div>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const val=i=>($('#'+i)?.value||'').trim();
+const opts=sel=>[1,2,3].map(f=>`<option value="${f}" ${f==sel?'selected':''}>${F[f]}</option>`).join('');
+const link=u=>/^https?:\/\//.test(u||'')?`<a class="btn s" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a>`:'';
+const adm=()=>me&&me.role=='admin';
+if(!window.supabase){showErr('Supabase ne s’est pas chargé (connexion ou bloqueur). Rechargez la page.');throw new Error('supabase manquant')}
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let me=null,v='home';
+let QZ=0,QS=[],SEQ=0;
+const lv=(L,d,u,B={})=>[1,2,3].filter(f=>f<=u).map(f=>{const a=L.filter(x=>x.formule==f);return {f,t:a.length,k:a.filter(x=>d.has(x.id)).length,b:B[f]||0}});
+const fin=y=>y.t>0&&y.k==y.t,ok=y=>fin(y)&&y.b>=70;
+const bm=(R,id)=>{const B={};R.filter(r=>r.user_id==id).forEach(r=>B[r.formule]=Math.max(B[r.formule]||0,r.score));return B};
+const cb=(uid,f)=>`<button class="btn s" onclick="cert(${f},'${uid}')">🎓 ${F[f]}</button>`;
+/* Attestation : conditions vérifiées et numéro unique attribué par le serveur */
+const jour=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const verifUrl=n=>location.origin+location.pathname+'?cert='+encodeURIComponent(n);
+function qr(t){if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag(3,0)}
+async function cert(f,uid){const r=await sb.rpc('issue_certificate',{f,uid});if(err(r.error))return;const c=r.data,u=verifUrl(c.numero),o=document.createElement('div');o.id='cert';
+o.innerHTML=`<div class="ct"><div class="cb"><div class="c1">Mk.s Marketing Agency</div><h1>Attestation de réussite</h1><p>Décernée à</p><div class="cn">${esc(c.full_name)}</div><p>pour avoir suivi toutes les séquences, réalisé les exercices et réussi l’évaluation finale (70 % minimum) de la formation en marketing digital, niveau</p><div class="cl">${F[c.formule]}</div><p class="cd">Ouagadougou, le ${jour(c.issued_at)}</p><p class="m">N° ${esc(c.numero)}</p><div class="qr">${qr(u)}</div><p class="m vu">Vérifier : ${esc(u)}</p><div class="cs">La Direction</div></div></div><div class="ca"><button class="btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="btn s" onclick="this.closest('#cert').remove()">Fermer</button></div>`;document.body.appendChild(o)}
+/* Page publique de vérification (ouverte par le QR code) */
+async function verif(n){const r=await sb.rpc('verify_certificate',{num:n}),c=r.data;
+$('#app').innerHTML=`<div class="wrap"><div class="card c">${r.error?'<h2>Vérification impossible</h2><p>Réessayez dans un instant.</p>':c?`<span class="pill ok">Attestation authentique ✓</span><h2 style="margin-top:8px">${esc(c.full_name)}</h2><p>Niveau ${F[c.formule]}</p><p>Délivrée le ${jour(c.issued_at)}</p><p class="m">N° ${esc(c.numero)}</p>`:`<h2>Attestation introuvable</h2><p>Aucune attestation ne porte le numéro ${esc(n)}.</p>`}<p class="m">Mk.s Marketing Agency</p><a class="btn" href="${esc(location.pathname)}">Accéder à la plateforme</a></div></div>`}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2600)}
+/* Si la page est encore en chargement, l'erreur reste affichée avec un bouton Réessayer */
+function fail(t){const l=$('#m .load');if(l)l.parentNode.innerHTML=`<div class="card"><h2>Chargement impossible</h2><p class="m">${esc(t)}</p><button class="btn" onclick="go(v)">Réessayer</button></div>`}
+function err(e){if(e){toast('Erreur : '+e.message);fail(e.message);return true}return false}
+
+/* Connexion et inscription */
+async function boot(){const q=new URLSearchParams(location.search),n=q.get('cert');if(n)return verif(n);const {data}=await sb.auth.getSession();if(data.session)return load();if(q.get('service')=='orientation')return orientation();auth(q.get('inscription')?'signup':'login')}
+async function load(){const {data:{user}}=await sb.auth.getUser();if(!user)return auth('login');const get=()=>sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+let r=await get();if(!r.error&&!r.data){if(err((await sb.rpc('ensure_profile')).error))return auth('login');r=await get()}
+if(err(r.error)||!r.data)return auth('login');me=r.data;me.full_name=me.full_name||'Utilisateur';v='home';
+if(me.status=='refuse')return refused();if(me.status!='actif'&&!adm())return wait();shell()}
+function auth(m){const s=m=='signup';$('#app').innerHTML=`<div class="wrap"><div class="card c"><h1>Mk.s Marketing Agency</h1><p class="m">Plateforme de formation</p><h2>${s?'Créer mon compte':'Se connecter'}</h2>${s?`<input id="n" placeholder="Nom complet"><input id="t" placeholder="Téléphone (WhatsApp)" inputmode="tel">`:''}<input id="e" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="p" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="${s?'new-password':'current-password'}">${s?`<select id="f">${opts(1)}</select><select id="md"><option>En ligne</option><option>Présentiel</option></select><div class="card"><b>Numéros de paiement</b><p class="m">${PAY}</p><p class="m">Basique 25 000 F, Standard 50 000 F, Professionnel 100 000 F CFA.</p></div><select id="pm"><option>Orange Money</option><option>Wave</option><option>Moov Money</option></select><input id="pr" placeholder="Référence du paiement (si disponible)">`:''}<button class="btn" onclick="${s?'signup()':'signin()'}">${s?'Créer mon compte':'Se connecter'}</button><button class="btn s" onclick="auth('${s?'login':'signup'}')">${s?'J’ai déjà un compte':'Nouveau client : créer un compte'}</button></div>${s?'':`<div class="card c"><span class="pill">Nouveau service</span><h2 style="margin-top:8px">Orientation digitale</h2><p class="m">Vous ne savez pas par où commencer sur le digital ? Répondez à 7 questions et recevez un plan de départ.</p><button class="btn" onclick="orientation()">Faire le diagnostic gratuit</button></div>`}</div>`}
+/* Service Orientation digitale : le questionnaire est dans diagnostic.html */
+const cadre=q=>`<iframe title="Orientation digitale" src="diagnostic.html${q}" onload="ajuster(this)" style="display:block;width:100%;height:80vh;border:0;border-radius:10px"></iframe>`;
+function ajuster(f){try{const b=f.contentDocument.body,h=()=>{f.style.height=b.scrollHeight+'px'};new ResizeObserver(h).observe(b);h()}catch(e){}}
+function orientation(){$('#app').innerHTML=`<main><button class="btn s" onclick="boot0()">← Retour à la connexion</button><h2 style="margin-top:12px">Orientation digitale</h2>${cadre('')}</main>`;scrollTo(0,0)}
+function boot0(){history.replaceState(null,'',location.pathname);auth('login')}
+async function signin(){const r=await sb.auth.signInWithPassword({email:val('e'),password:$('#p').value});if(err(r.error))return;load()}
+async function signup(){if(!val('n')||!val('t')||!val('e')||$('#p').value.length<8){toast('Complétez tous les champs (mot de passe : 8 caractères minimum)');return}
+const r=await sb.auth.signUp({email:val('e'),password:$('#p').value,options:{data:{full_name:val('n'),phone:val('t'),formule:val('f'),mode:val('md'),pay_method:val('pm'),pay_ref:val('pr')}}});
+if(err(r.error))return;if(!r.data.session){toast('Compte créé. Confirmez votre e-mail, puis connectez-vous.');return auth('login')}load()}
+async function out(){await sb.auth.signOut();me=null;auth('login')}
+function wait(){$('#app').innerHTML=`<div class="wrap"><div class="card c"><span class="pill">En attente de paiement</span><h1 style="margin-top:8px">Merci ${esc(me.full_name.split(' ')[0])} !</h1><p>Votre compte <b>${F[me.formule]}</b> (${esc(me.mode)}) sera activé dès que votre paiement de <b>${fmt(P[me.formule])}</b> sera vérifié.</p><div class="card"><b>Comment payer</b><p class="m">${PAY}</p><p class="m">Envoyez la capture du paiement avec votre nom au support WhatsApp.</p></div><button class="btn s" onclick="load()">Actualiser mon statut</button><button class="btn s" onclick="out()">Se déconnecter</button></div></div>`}
+function refused(){$('#app').innerHTML=`<div class="wrap"><div class="card c"><h1>Compte non activé</h1><p>Votre paiement n’a pas pu être validé. Contactez-nous pour régulariser votre inscription.</p><button class="btn s" onclick="out()">Se déconnecter</button></div></div>`}
+
+/* Application */
+function shell(){const nav=adm()?[['home','Tableau','📊'],['users','Apprenants','👥'],['cours','Cours','📚'],['docs','Dossiers','📁'],['qz','Quiz','📝'],['support','Support','💬']]:[['home','Accueil','🏠'],['cours','Cours','📚'],['orient','Orientation','🧭'],['docs','Dossiers','📁'],['support','Support','💬'],['aide','Aide','❓']];
+$('#app').innerHTML=`<header class="top"><div><b>${esc(me.full_name)}</b><div class="m">${adm()?'Administrateur':'Formule '+F[me.formule]}</div></div><button class="btn s" onclick="out()">Déconnexion</button></header><main id="m"><p class="m load">Chargement…</p></main><nav>${nav.map(n=>`<button class="${n[0]==(v=='seq'?'cours':v)?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')}</nav>`;const l=$('#m .load');setTimeout(()=>{if(l.isConnected)fail('Le serveur ne répond pas. Vérifiez votre connexion Internet.')},20000);views[v]()}
+function go(x){v=x;shell()}
+const views={
+orient(){$('#m').innerHTML=`<h2>Orientation digitale</h2>${cadre('?membre=1')}`},
+async home(){if(adm()){const [u,sq,pr,tk,rs]=await Promise.all([sb.from('profiles').select('*').neq('role','admin'),sb.from('sequences').select('*'),sb.from('progress').select('user_id,sequence_id'),sb.from('tickets').select('id',{count:'exact',head:true}).eq('status','ouvert'),sb.from('results').select('user_id,formule,score')]);
+const bad=[u,sq,pr,rs].find(q=>q.error);if(err(bad&&bad.error))return;const U=u.data||[],S=sq.data||[],R=pr.data||[],W=U.filter(x=>x.status=='attente'),A=U.filter(x=>x.status=='actif');
+const rows=A.map(x=>{const d=new Set(R.filter(r=>r.user_id==x.id).map(r=>r.sequence_id)),B=bm(rs.data||[],x.id),l=lv(S,d,x.formule,B),T=l.reduce((a,b)=>a+b.t,0),K=l.reduce((a,b)=>a+b.k,0);return {x,l,T,K,n:T?Math.round(K/T*100):0}});
+const ce=rows.reduce((a,r)=>a+r.l.filter(ok).length,0),rev=A.reduce((a,x)=>a+P[x.formule],0),att=W.reduce((a,x)=>a+P[x.formule],0);
+$('#m').innerHTML=`<div class="card"><h2>Orientation digitale</h2><p class="m">Lien à partager : ${esc(location.origin+location.pathname)}?service=orientation</p><button class="btn s" onclick="go('orient')">Voir le service</button></div><div class="g"><div class="card k"><b>${W.length}</b><span>Comptes à valider</span></div><div class="card k"><b>${A.length}</b><span>Comptes actifs</span></div><div class="card k"><b>${fmt(rev)}</b><span>Montant validé</span></div><div class="card k"><b>${fmt(att)}</b><span>Paiements en attente</span></div><div class="card k"><b>${tk.count||0}</b><span>Tickets ouverts</span></div><div class="card k"><b>${ce}</b><span>Niveaux réussis</span></div></div><h2 style="margin-top:16px">Apprenants par niveau</h2><div class="card">${[1,2,3].map(f=>`<div class="row"><span>${F[f]}</span><b>${A.filter(x=>x.formule==f).length}</b></div>`).join('')}</div><h2>Suivi des apprenants</h2>${rows.map(r=>`<div class="card"><div class="row"><b>${esc(r.x.full_name)}</b><span class="pill">${F[r.x.formule]}</span></div><div class="bar"><i style="width:${r.n}%"></i></div><p class="m">${r.K}/${r.T} séquences, ${r.n} %, ${fmt(P[r.x.formule])}</p><p class="m">${r.l.map(y=>F[y.f]+' : '+(y.b?y.b+' %':'non évalué')).join(' | ')}</p>${r.l.filter(ok).map(y=>cb(r.x.id,y.f)).join(' ')}</div>`).join('')||'<p class="m">Aucun apprenant actif.</p>'}`}
+else{const [s,p,rs]=await Promise.all([sb.from('sequences').select('*').order('position').order('id'),sb.from('progress').select('sequence_id').eq('user_id',me.id),sb.from('results').select('user_id,formule,score').eq('user_id',me.id)]);const d=new Set((p.data||[]).map(x=>x.sequence_id)),L=(s.data||[]).filter(x=>x.formule<=me.formule),l=lv(L,d,me.formule,bm(rs.data||[],me.id)),n=L.length?Math.round(L.filter(x=>d.has(x.id)).length/L.length*100):0,nx=L.find(x=>!d.has(x.id));if(err(s.error||p.error||rs.error))return;
+$('#m').innerHTML=`<div class="card"><span class="pill">${F[me.formule]}</span><h2 style="margin-top:8px">Bonjour ${esc(me.full_name.split(' ')[0])}</h2><div class="bar"><i style="width:${n}%"></i></div><p class="m">${n} % de votre parcours terminé</p>${nx?`<button class="btn" onclick="go('cours')">Continuer : ${esc(nx.title)}</button>`:L.length?(l.every(ok)?'<p>Parcours terminé. Bravo !</p>':'<p>Séquences terminées. Passez les évaluations (70 % requis) pour obtenir vos attestations.</p>'):'<p class="m">Les séquences seront bientôt disponibles.</p>'}</div><div class="card"><h2>Mon suivi</h2>${l.map(y=>`<div class="card"><div class="row"><b>${F[y.f]}</b><span class="m">${y.k}/${y.t} séquences${y.b?', note '+y.b+' %':''}</span></div>${ok(y)?'<div style="margin-top:8px">'+cb(me.id,y.f)+'</div>':fin(y)?`<button class="btn s" style="margin-top:8px" onclick="startQuiz(${y.f})">📝 ${y.b?'Repasser':'Passer'} l’évaluation (70 % requis)</button>`:'<p class="m">Terminez toutes les séquences pour débloquer l’évaluation.</p>'}</div>`).join('')}</div><div class="card"><h2>Prochaines sessions</h2><p>Présentiel : les 5 et 6 du mois, Ouagadougou (1200 logements).<br>En ligne : tous les jours.</p></div>`}},
+async cours(){const [s,p,r]=await Promise.all([sb.from('sequences').select('*').order('formule').order('position').order('id'),sb.from('progress').select('sequence_id').eq('user_id',me.id),sb.from('resources').select('*').eq('kind','video').order('formule')]);const d=new Set((p.data||[]).map(x=>x.sequence_id)),V=r.data||[];if(err(s.error||p.error||r.error))return;
+$('#m').innerHTML=`<h2>Vidéos d’introduction</h2>${V.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'cours')">Supprimer</button>`:''}</div></div>`).join('')||'<div class="card"><p class="m">Vidéo d’introduction bientôt disponible.</p></div>'}<h2>Séquences de cours</h2>${[1,2,3].filter(f=>adm()||f<=me.formule).map(f=>{const a=(s.data||[]).filter(x=>x.formule==f);return `<h2 style="margin-top:14px">Niveau ${F[f]}</h2>`+pdfCard(PDFS[f-1])+(a.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="m">${d.has(x.id)?'Terminée ✓':'À faire'}</div></div><div>${adm()?`<button class="btn s" onclick="del('sequences',${x.id},'cours')">Supprimer</button> `:''}<button class="btn s" onclick="openSeq(${x.id})">Ouvrir</button></div></div>`).join('')||'<p class="m">Aucune séquence pour ce niveau.</p>')}).join('')}${adm()?`<div class="card"><h2>Ajouter une séquence</h2><select id="a2">${opts(1)}</select><input id="a1" placeholder="Titre de la séquence"><input id="a3" placeholder="Lien vidéo ou document (https://...)"><textarea id="a6" rows="6" placeholder="Contenu du cours (texte)"></textarea><button class="btn" onclick="addS()">Ajouter la séquence</button></div>`:''}`},
+async docs(){const r=await sb.from('resources').select('*').eq('kind','dossier').order('id',{ascending:false});
+$('#m').innerHTML=`${pdfs()}${adm()?upCard():''}<h2>Dossiers et ressources</h2>${(r.data||[]).map(x=>`<div class="card row"><div><b>📄 ${esc(x.title)}</b><div class="m">${F[x.formule]}</div></div><div>${link(x.url)}${adm()?` <button class="btn s" onclick="del('resources',${x.id},'docs')">Supprimer</button>`:''}</div></div>`).join('')||'<p class="m">Aucun dossier pour le moment.</p>'}${adm()?`<div class="card"><h2>Ajouter une ressource</h2><input id="a1" placeholder="Titre"><input id="a3" placeholder="Lien en https:// (Google Drive, YouTube…)"><select id="a2">${opts(1)}</select><select id="a4"><option value="dossier">Dossier à télécharger</option><option value="video">Vidéo d’introduction</option></select><button class="btn" onclick="addR()">Ajouter la ressource</button></div>`:''}`},
+async support(){const r=await sb.from('tickets').select('*,profiles(full_name)').order('id',{ascending:false});
+$('#m').innerHTML=`<h2>Support</h2>${(r.data||[]).map(t=>`<div class="card row"><div><b>${esc(t.subject)}</b><div class="m">${esc(t.profiles?.full_name)}</div></div>${adm()&&t.status=='ouvert'?`<button class="btn s" onclick="rs(${t.id})">Marquer résolu</button>`:`<span class="pill ${t.status=='resolu'?'ok':''}">${t.status=='resolu'?'Résolu':'Ouvert'}</span>`}</div>`).join('')||'<p class="m">Aucune demande pour le moment.</p>'}${adm()?'<p class="m">Répondez au client sur WhatsApp, puis marquez la demande comme résolue.</p>':`<div class="card"><h2>Nouvelle demande</h2><input id="a1" placeholder="Décrivez votre demande"><button class="btn" onclick="addT()">Envoyer la demande</button><p class="m">Réponse sous 24 h.</p></div>`}`},
+/* Séquence : réponse obligatoire à l’exercice, validée par le serveur */
+async seq(){const [r,a]=await Promise.all([sb.from('sequences').select('*').eq('id',SEQ).single(),sb.from('exercise_answers').select('answer,user_id,profiles(full_name)').eq('sequence_id',SEQ)]);if(err(r.error))return go('cours');const x=r.data,L=a.data||[],mine=L.find(z=>z.user_id==me.id);
+$('#m').innerHTML=`<button class="btn s" onclick="go('cours')">← Retour aux cours</button><div class="card" style="margin-top:10px"><span class="pill">${F[x.formule]}</span><h2 style="margin-top:8px">${esc(x.title)}</h2>${x.content?`<p style="white-space:pre-wrap">${esc(x.content)}</p>`:''}${/^https?:\/\//.test(x.url||'')?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">▶ Ouvrir la vidéo ou le document</a>`:''}</div>`+(adm()?`<div class="card"><h2>Réponses (${L.length})</h2>${L.map(z=>`<p><b>${esc(z.profiles?.full_name)}</b><br>${esc(z.answer)}</p>`).join('')||'<p class="m">Aucune réponse.</p>'}</div>`:`<div class="card"><h2>Votre réponse à l’exercice</h2>${mine?`<p style="white-space:pre-wrap">${esc(mine.answer)}</p><span class="pill ok">Terminée ✓</span>`:`<textarea id="ans" rows="6" placeholder="Rédigez votre réponse (40 caractères minimum)"></textarea><button class="btn" onclick="sendExo(${x.id})">Envoyer ma réponse</button>`}</div>`)},
+async quiz(){const r=await sb.rpc('get_quiz',{f:QZ});if(err(r.error))return go('home');QS=r.data||[];
+$('#m').innerHTML=`<h2>Évaluation ${F[QZ]}</h2><p class="m">Note de passage : 70 %. Une seule réponse par question.</p>${QS.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q.q)}</b>${q.opts.map((o,j)=>`<label style="display:block;margin:10px 0"><input type="radio" name="q${q.id}" value="${j}" style="width:auto;margin:0 8px 0 0">${esc(o)}</label>`).join('')}</div>`).join('')||'<p class="m">Aucune question pour ce niveau pour le moment.</p>'}${QS.length?'<button class="btn" onclick="sendQuiz()">Valider mes réponses</button>':''}`},
+async qz(){const r=await sb.from('questions').select('*').order('formule').order('id');
+$('#m').innerHTML=`<h2>Questions des évaluations</h2>${(r.data||[]).map(x=>`<div class="card"><div class="row"><b>${esc(x.q)}</b><span class="pill">${F[x.formule]}</span></div><p class="m">${x.opts.map((o,j)=>(j==x.correct?'✓ ':'')+esc(o)).join(' | ')}</p><button class="btn s" onclick="del('questions',${x.id},'qz')">Supprimer</button></div>`).join('')||'<p class="m">Aucune question pour le moment.</p>'}<div class="card"><h2>Ajouter une question</h2><select id="a2">${opts(1)}</select><input id="a1" placeholder="Question"><input id="o0" placeholder="Réponse A"><input id="o1" placeholder="Réponse B"><input id="o2" placeholder="Réponse C"><input id="o3" placeholder="Réponse D"><select id="a5"><option value="0">Bonne réponse : A</option><option value="1">Bonne réponse : B</option><option value="2">Bonne réponse : C</option><option value="3">Bonne réponse : D</option></select><button class="btn" onclick="addQ()">Ajouter la question</button></div>`},
+aide(){const q=[['Comment obtenir mon attestation ?','Terminez toutes les séquences d’un niveau (avec une réponse à chaque exercice), puis réussissez l’évaluation (70 % minimum) : l’attestation apparaît sur votre accueil, avec un numéro unique et un QR code de vérification.'],['Comment payer ma formule ?',PAY+'<br>Puis envoyez la capture au support.'],['Quand ont lieu les sessions en présentiel ?','Les 5 et 6 de chaque mois, à Ouagadougou. La formation en ligne est disponible tous les jours.'],['Où trouver les guides PDF ?','Dans l’onglet Dossiers, section Guides PDF, ou en haut de chaque niveau dans l’onglet Cours. Vous avez accès au guide de votre formule et de celles du dessous.'],['Comment passer à une formule supérieure ?','Contactez le support : vous payez la différence de prix.']];
+$('#m').innerHTML=`<h2>Aide</h2><div class="card">${q.map(x=>`<details><summary>${x[0]}</summary><p class="m">${x[1]}</p></details>`).join('')}</div>`},
+async users(){const r=await sb.from('profiles').select('*').neq('role','admin').order('created_at',{ascending:false});const L=r.data||[],W=L.filter(u=>u.status=='attente'),A=L.filter(u=>u.status=='actif');
+$('#m').innerHTML=`${W.length?`<h2>Comptes à valider</h2>${W.map(u=>`<div class="card"><b>${esc(u.full_name)}</b><div class="m">${F[u.formule]} (${fmt(P[u.formule])}), ${esc(u.mode)}, ${esc(u.pay_method)}<br>Référence : ${esc(u.pay_ref||'non fournie')}<br>Téléphone : ${esc(u.phone)}</div><div class="row" style="margin-top:8px"><button class="btn s" onclick="st('${u.id}','actif')">Valider le paiement</button><button class="btn s" onclick="st('${u.id}','refuse')">Refuser</button></div></div>`).join('')}`:''}<h2>Apprenants</h2>${A.map(u=>`<div class="card row"><div><b>${esc(u.full_name)}</b><div class="m">${esc(u.phone)}</div></div><select style="width:auto" onchange="fo('${u.id}',this.value)">${opts(u.formule)}</select></div>`).join('')||'<p class="m">Aucun apprenant actif.</p>'}`}
+};
+
+/* Actions */
+async function st(id,s){if(err((await sb.from('profiles').update({status:s}).eq('id',id)).error))return;toast('Compte mis à jour');go('users')}
+async function fo(id,f){if(err((await sb.from('profiles').update({formule:+f}).eq('id',id)).error))return;toast('Formule modifiée');go('users')}
+async function sendExo(id){const t=val('ans');if(t.length<40)return toast('Réponse trop courte : 40 caractères minimum');const r=await sb.rpc('submit_exercise',{sid:id,ans:t});if(err(r.error))return;toast('Exercice validé ✓');go('seq')}
+async function del(t,id,to){if(!confirm('Supprimer cet élément ?'))return;if(err((await sb.from(t).delete().eq('id',id)).error))return;go(to)}
+function openSeq(i){SEQ=i;go('seq')}
+/* Guides PDF privés : stockés dans Supabase Storage (bucket guides), lien temporaire de 5 minutes */
+async function openPdf(f){const w=window.open('','_blank');const r=await sb.storage.from('guides').createSignedUrl(f,300);
+if(r.error||!r.data){if(w)w.close();return toast('Guide indisponible pour votre formule ou pas encore envoyé')}
+if(w)w.location.href=r.data.signedUrl;else location.href=r.data.signedUrl}
+const upCard=()=>`<div class="card"><h2>Envoyer un guide PDF</h2><p class="m">Si un guide existe déjà pour la formule, il sera remplacé.</p><select id="gf">${opts(1)}</select><input id="gp" type="file" accept="application/pdf,.pdf"><button class="btn" id="gb" onclick="upPdf()">Envoyer le guide</button></div>`;
+async function upPdf(){const file=$('#gp').files[0],p=PDFS[+val('gf')-1],b=$('#gb');if(!file)return toast('Choisissez un fichier PDF');if(!/\.pdf$/i.test(file.name)&&file.type!='application/pdf')return toast('Le fichier doit être un PDF');
+b.disabled=true;b.textContent='Envoi en cours…';const r=await sb.storage.from('guides').upload(p[3],file,{upsert:true,contentType:'application/pdf'});b.disabled=false;b.textContent='Envoyer le guide';
+if(err(r.error))return;$('#gp').value='';toast(p[1]+' enregistré ✓')}
+async function addS(){const u=val('a3');if(!val('a1'))return toast('Renseignez le titre');if(u&&!/^https?:\/\//.test(u))return toast('Le lien doit commencer par https://');if(err((await sb.from('sequences').insert({title:val('a1'),formule:+val('a2'),url:u||null,content:val('a6')||null})).error))return;toast('Séquence ajoutée');go('cours')}
+async function addR(){const u=val('a3');if(!val('a1')||!/^https?:\/\//.test(u))return toast('Titre et lien en https:// requis');if(err((await sb.from('resources').insert({title:val('a1'),url:u,formule:+val('a2'),kind:val('a4')})).error))return;toast('Ressource ajoutée');go(val('a4')=='video'?'cours':'docs')}
+async function addT(){if(!val('a1'))return toast('Décrivez votre demande');if(err((await sb.from('tickets').insert({user_id:me.id,subject:val('a1')})).error))return;toast('Demande envoyée');go('support')}
+function startQuiz(f){QZ=f;go('quiz')}
+async function sendQuiz(){const a={};QS.forEach(q=>{const c=document.querySelector(`input[name="q${q.id}"]:checked`);if(c)a[q.id]=+c.value});if(Object.keys(a).length<QS.length)return toast('Répondez à toutes les questions');
+const r=await sb.rpc('submit_quiz',{f:QZ,ans:a});if(err(r.error))return;const n=r.data;
+$('#m').innerHTML=`<div class="card"><span class="pill ${n>=70?'ok':''}">${n>=70?'Réussi':'Non réussi'}</span><h2 style="margin-top:8px">Note : ${n} %</h2><p>${n>=70?'Félicitations, votre attestation est disponible sur votre accueil.':'Il faut 70 % pour réussir. Révisez, puis réessayez.'}</p><button class="btn" onclick="go('home')">Retour à l’accueil</button></div>`}
+async function addQ(){const o=[0,1,2,3].map(i=>val('o'+i));if(!val('a1')||o.some(x=>!x))return toast('Remplissez la question et les 4 réponses');if(err((await sb.from('questions').insert({formule:+val('a2'),q:val('a1'),opts:o,correct:+val('a5')})).error))return;toast('Question ajoutée');go('qz')}
+async function rs(id){if(err((await sb.from('tickets').update({status:'resolu'}).eq('id',id)).error))return;toast('Demande résolue');go('support')}
+boot();
+</script>
+</body>
+</html>
