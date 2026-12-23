@@ -54,7 +54,7 @@ details{border-bottom:1px solid var(--bd);padding:8px 0}summary{font-weight:600;
 <div id="app"></div><div id="toast"></div>
 <script>
 const showErr=m=>{document.getElementById('app').innerHTML='<pre style="padding:20px;white-space:pre-wrap"></pre>';document.querySelector('#app pre').textContent='Erreur : '+m};
-window.onerror=m=>showErr(m);
+window.onerror=m=>{if(String(m).includes('ResizeObserver'))return true;showErr(m)};
 window.addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
 /* 1. À REMPLIR : Supabase, Project Settings, API (adresse du projet et clé publique) */
 const SB_URL='https://lqebkyygnndzdqwuzsei.supabase.co',
@@ -104,7 +104,7 @@ if(me.status=='refuse')return refused();if(me.status!='actif'&&!adm())return wai
 function auth(m){const s=m=='signup';$('#app').innerHTML=`<div class="wrap"><div class="card c"><h1>Mk.s Marketing Agency</h1><p class="m">Plateforme de formation</p><h2>${s?'Créer mon compte':'Se connecter'}</h2>${s?`<input id="n" placeholder="Nom complet"><input id="t" placeholder="Téléphone (WhatsApp)" inputmode="tel">`:''}<input id="e" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="p" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="${s?'new-password':'current-password'}">${s?`<select id="f">${opts(1)}</select><select id="md"><option>En ligne</option><option>Présentiel</option></select><div class="card"><b>Numéros de paiement</b><p class="m">${PAY}</p><p class="m">Basique (7 h) 25 000 F, Standard (15 h) 50 000 F, Professionnel (20 h) 100 000 F CFA.</p></div><select id="pm"><option>Orange Money</option><option>Wave</option><option>Moov Money</option></select><input id="pr" placeholder="Référence du paiement (si disponible)">`:''}<button class="btn" onclick="${s?'signup()':'signin()'}">${s?'Créer mon compte':'Se connecter'}</button><button class="btn s" onclick="auth('${s?'login':'signup'}')">${s?'J’ai déjà un compte':'Nouveau client : créer un compte'}</button></div>${s?'':`<div class="card c"><span class="pill">Nouveau service</span><h2 style="margin-top:8px">Orientation digitale</h2><p class="m">Vous ne savez pas par où commencer sur le digital ? Répondez à 7 questions et recevez un plan de départ.</p><button class="btn" onclick="orientation()">Faire le diagnostic gratuit</button></div>`}</div>`}
 /* Service Orientation digitale : le questionnaire est dans diagnostic.html */
 const cadre=q=>`<iframe title="Orientation digitale" src="diagnostic.html${q}" onload="ajuster(this)" style="display:block;width:100%;height:80vh;border:0;border-radius:10px"></iframe>`;
-function ajuster(f){try{const b=f.contentDocument.body,h=()=>{f.style.height=b.scrollHeight+'px'};new ResizeObserver(h).observe(b);h()}catch(e){}}
+function ajuster(f){try{const b=f.contentDocument.body,h=()=>requestAnimationFrame(()=>{f.style.height=b.scrollHeight+'px'});new ResizeObserver(h).observe(b);h()}catch(e){}}
 function orientation(){$('#app').innerHTML=`<main><button class="btn s" onclick="boot0()">← Retour à la connexion</button><h2 style="margin-top:12px">Orientation digitale</h2>${cadre('')}</main>`;scrollTo(0,0)}
 function boot0(){history.replaceState(null,'',location.pathname);auth('login')}
 async function signin(){const r=await sb.auth.signInWithPassword({email:val('e'),password:$('#p').value});if(err(r.error))return;load()}
